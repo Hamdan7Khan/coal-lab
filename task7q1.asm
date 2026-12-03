@@ -20,4 +20,7 @@ mov [weekly],ax
 mov ax,0x4c00
 int 0x21
 
-;git
+;bx starts with 0 because we are using bx as an offset to access
+;elemnts in the steps array with a separation of 2
+;in lab 6 we loaded the initial address of the array and then accessed 
+;it by adding 2 for each element
