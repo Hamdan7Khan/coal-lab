@@ -8,11 +8,10 @@ hot_days: dw 0
 start:
     mov ax,0
     mov bx,0
-    mov cx,6
 
 savemax:
 
-max:
+findmax:
     mov ax,[temps+bx]
     cmp ax,[max]
     jbe check
@@ -21,7 +20,7 @@ max:
 check:
     cmp ax,35
     jbe next
-    add [hot_days],1
+    add word[hot_days],1
 
 next:
     add bx,2
@@ -29,4 +28,4 @@ next:
     jne max
 
 mov ax,0x4c00
-int0x21
+int 0x21
